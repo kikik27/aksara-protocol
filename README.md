@@ -4,12 +4,13 @@
 
 ### Web3-Native AI Content Intelligence Protocol
 
-*Transforming single ideas into platform-optimized, viral-ready content across social channels*
+_Transforming single ideas into platform-optimized, viral-ready content across social channels_
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript)](https://www.typescriptlang.org/)
 [![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748?logo=prisma)](https://www.prisma.io/)
 [![Web3](https://img.shields.io/badge/Web3-Enabled-green?logo=web3.js)](https://web3js.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 [Quick Start](#-quick-start) • [Features](#-key-features) • [API Docs](./API_DOCS.md) • [Architecture](#-architecture) • [Contributing](#-contributing)
 
@@ -31,6 +32,7 @@
 ### ✨ The Solution
 
 AKSARA Protocol provides:
+
 - **🎨 Multi-Platform Intelligence**: One idea → Platform-optimized variants
 - **🔥 Viral Pattern Mining**: Scrape and analyze high-performing content
 - **👤 User Intent Mapping**: Custom prompts and tone preferences per platform
@@ -42,34 +44,73 @@ AKSARA Protocol provides:
 ## 🚀 Key Features
 
 ### 1️⃣ **Intelligent Content Generation**
+
 - Transform single ideas into multiple platform-optimized versions
 - Leverage viral hooks and trending patterns
 - Custom tone, style, and audience targeting per platform
 - Support for Twitter, LinkedIn, Instagram, and more
 
 ### 2️⃣ **Viral Content Intelligence**
+
 - Real-time scraping of high-performing content
 - Pattern analysis and hook extraction
 - Category-based viral insights (tech, business, lifestyle, etc.)
 - Continuous learning from social signals
 
 ### 3️⃣ **User Profile System**
+
 - Platform-specific custom prompts
 - Tone and style preferences
 - Target audience configuration
 - Persistent context across generations
 
 ### 4️⃣ **Dynamic Pricing Engine**
+
 - Complexity-based cost calculation
 - Token usage tracking
 - Transparent pricing model
 - Web3 payment integration
 
 ### 5️⃣ **Web3-Native Architecture**
+
 - Privy authentication (wallet + social)
 - Crypto payment support
 - Decentralized identity
 - Token-based access control
+
+---
+
+## 📱 Supported Platforms
+
+<div align="center">
+
+<table>
+  <tr>
+    <td align="center" width="120">
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/x.svg" width="48" height="48" alt="X/Twitter" />
+      <br><strong>X (Twitter)</strong>
+    </td>
+    <td align="center" width="120">
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/linkedin.svg" width="48" height="48" alt="LinkedIn" />
+      <br><strong>LinkedIn</strong>
+    </td>
+    <td align="center" width="120">
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/instagram.svg" width="48" height="48" alt="Instagram" />
+      <br><strong>Instagram</strong>
+    </td>
+    <td align="center" width="120">
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/facebook.svg" width="48" height="48" alt="Facebook" />
+      <br><strong>Facebook</strong>
+    </td>
+    <td align="center" width="120">
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/tiktok.svg" width="48" height="48" alt="TikTok" />
+      <br><strong>TikTok</strong>
+      <br><sub>Coming Soon</sub>
+    </td>
+  </tr>
+</table>
+
+</div>
 
 ---
 
@@ -83,17 +124,17 @@ graph TD
     B -->|Viral Data| E[Scraping Services]
     B -->|Generation| F[AI Models]
     B -->|Payment| G[Web3 Payment]
-    
+
     E -->|Twitter| E1[Apify]
     E -->|LinkedIn/IG| E2[PhantomBuster]
-    
+
     F -->|Models| F1[OpenRouter]
     F -->|Models| F2[Google AI Studio]
-    
+
     G -->|Crypto| G1[X402 Protocol]
-    
+
     D -->|Store| H[(Database)]
-    
+
     style A fill:#e1f5ff
     style B fill:#fff4e1
     style F fill:#e8f5e9
@@ -102,16 +143,73 @@ graph TD
 
 ### Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| **Framework** | Next.js 16 (App Router) |
-| **Language** | TypeScript 5.0 |
-| **Database** | PostgreSQL + Prisma ORM |
-| **Authentication** | Privy (Web3 + Social) |
-| **AI Models** | OpenRouter, Google AI Studio |
-| **Scraping** | Apify (Twitter), PhantomBuster (LinkedIn/IG) |
-| **Payments** | X402 Protocol (Web3) |
-| **Styling** | Tailwind CSS |
+<div align="center">
+
+#### Core Technologies
+
+<table>
+  <tr>
+    <td align="center" width="140">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" width="48" height="48" alt="Next.js" />
+      <br><strong>Next.js 16</strong>
+      <br><sub>App Router</sub>
+    </td>
+    <td align="center" width="140">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" width="48" height="48" alt="TypeScript" />
+      <br><strong>TypeScript</strong>
+      <br><sub>5.0</sub>
+    </td>
+    <td align="center" width="140">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" width="48" height="48" alt="PostgreSQL" />
+      <br><strong>PostgreSQL</strong>
+      <br><sub>Database</sub>
+    </td>
+    <td align="center" width="140">
+      <img src="https://www.prisma.io/images/favicon-32x32.png" width="48" height="48" alt="Prisma" />
+      <br><strong>Prisma ORM</strong>
+      <br><sub>Database Client</sub>
+    </td>
+    <td align="center" width="140">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" width="48" height="48" alt="Tailwind" />
+      <br><strong>Tailwind CSS</strong>
+      <br><sub>Styling</sub>
+    </td>
+  </tr>
+</table>
+
+#### Web3 & AI Stack
+
+<table>
+  <tr>
+    <td align="center" width="140">
+      <img src="https://docs.privy.io/img/logo.svg" width="48" height="48" alt="Privy" />
+      <br><strong>Privy</strong>
+      <br><sub>Web3 Auth</sub>
+    </td>
+    <td align="center" width="140">
+      <img src="https://avatars.githubusercontent.com/u/115632236?s=200&v=4" width="48" height="48" alt="OpenRouter" />
+      <br><strong>OpenRouter</strong>
+      <br><sub>AI Models</sub>
+    </td>
+    <td align="center" width="140">
+      <img src="https://www.gstatic.com/lamda/images/gemini_favicon_f069958c85030456e93de685481c559f160ea06b.png" width="48" height="48" alt="Google AI" />
+      <br><strong>Google AI</strong>
+      <br><sub>Gemini Models</sub>
+    </td>
+    <td align="center" width="140">
+      <img src="https://apify.com/favicon.ico" width="48" height="48" alt="Apify" />
+      <br><strong>Apify</strong>
+      <br><sub>Twitter Scraping</sub>
+    </td>
+    <td align="center" width="140">
+      <img src="https://phantombuster.com/favicon.ico" width="48" height="48" alt="PhantomBuster" />
+      <br><strong>PhantomBuster</strong>
+      <br><sub>Social Scraping</sub>
+    </td>
+  </tr>
+</table>
+
+</div>
 
 ---
 
@@ -228,17 +326,17 @@ curl -X POST "$API/content/generate" \
 
 ### Core Endpoints
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/auth/privy` | POST | Authenticate with Privy token |
-| `/api/profile` | GET, POST, PUT | Manage user profiles per platform |
-| `/api/viral-content/scrape` | POST | Trigger viral content scraping |
-| `/api/viral-content/hooks` | GET | Retrieve viral hooks |
-| `/api/content/generate` | POST | Generate content options |
-| `/api/content/approve` | POST | Approve content & deduct coins |
-| `/api/payment/purchase` | POST | Purchase coins via Web3 |
-| `/api/ai/models` | GET | List available AI models |
-| `/api/ai/generate-image` | POST | Generate images with AI |
+| Endpoint                    | Method         | Description                       |
+| --------------------------- | -------------- | --------------------------------- |
+| `/api/auth/privy`           | POST           | Authenticate with Privy token     |
+| `/api/profile`              | GET, POST, PUT | Manage user profiles per platform |
+| `/api/viral-content/scrape` | POST           | Trigger viral content scraping    |
+| `/api/viral-content/hooks`  | GET            | Retrieve viral hooks              |
+| `/api/content/generate`     | POST           | Generate content options          |
+| `/api/content/approve`      | POST           | Approve content & deduct coins    |
+| `/api/payment/purchase`     | POST           | Purchase coins via Web3           |
+| `/api/ai/models`            | GET            | List available AI models          |
+| `/api/ai/generate-image`    | POST           | Generate images with AI           |
 
 ---
 
@@ -252,25 +350,25 @@ sequenceDiagram
     participant DB as Database
     participant AI as AI Models
     participant Scraper as Viral Scraper
-    
+
     User->>Auth: Connect Wallet/Social
     Auth->>API: Verify Token
     API->>DB: Create/Update User (100 free coins)
-    
+
     User->>API: Create Profile (custom prompts)
     API->>DB: Store Profile
-    
+
     User->>API: Request Content Generation
     API->>Scraper: Fetch Viral Hooks
     API->>DB: Get User Profile
     API->>AI: Generate Content (user context + viral hooks)
     AI->>API: Return Options + Pricing
     API->>User: Show Options
-    
+
     User->>API: Approve Content
     API->>DB: Deduct Coins
     API->>User: Deliver Final Content
-    
+
     User->>API: Purchase More Coins
     API->>User: Web3 Payment Flow
 ```
@@ -300,11 +398,11 @@ Total Cost = Base + (Complexity × Score) + (Context × Tokens/1000)
 
 ### Examples
 
-| Scenario | Base | Complexity | Context | **Total** |
-|----------|------|------------|---------|-----------|
-| Simple tweet | 10 | 5 (1×5) | 2 (1K tokens) | **17 coins** |
-| Viral LinkedIn post | 10 | 20 (4×5) | 6 (3K tokens) | **36 coins** |
-| Custom multi-platform | 10 | 35 (7×5) | 10 (5K tokens) | **55 coins** |
+| Scenario              | Base | Complexity | Context        | **Total**    |
+| --------------------- | ---- | ---------- | -------------- | ------------ |
+| Simple tweet          | 10   | 5 (1×5)    | 2 (1K tokens)  | **17 coins** |
+| Viral LinkedIn post   | 10   | 20 (4×5)   | 6 (3K tokens)  | **36 coins** |
+| Custom multi-platform | 10   | 35 (7×5)   | 10 (5K tokens) | **55 coins** |
 
 ---
 
@@ -486,6 +584,7 @@ We welcome contributions! Here's how to get started:
 ## 🚦 Roadmap
 
 ### Phase 1: Core Protocol ✅
+
 - [x] Multi-platform content generation
 - [x] Viral content scraping
 - [x] User profile system
@@ -493,6 +592,7 @@ We welcome contributions! Here's how to get started:
 - [x] Web3 authentication
 
 ### Phase 2: Intelligence Layer 🚧
+
 - [ ] Advanced viral pattern ML models
 - [ ] Real-time trend analysis
 - [ ] A/B testing framework
@@ -500,6 +600,7 @@ We welcome contributions! Here's how to get started:
 - [ ] Content scheduling
 
 ### Phase 3: Ecosystem 🔮
+
 - [ ] Developer SDK (JS/Python/Go)
 - [ ] Frontend dashboard
 - [ ] Mobile applications
@@ -507,6 +608,7 @@ We welcome contributions! Here's how to get started:
 - [ ] Zapier/Make integrations
 
 ### Phase 4: Decentralization 🌐
+
 - [ ] DAO governance
 - [ ] Token economics
 - [ ] Decentralized storage
@@ -516,6 +618,30 @@ We welcome contributions! Here's how to get started:
 ---
 
 ## 📄 License
+
+```
+MIT License
+
+Copyright (c) 2026 AKSARA Protocol
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
