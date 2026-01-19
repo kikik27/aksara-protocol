@@ -1,0 +1,123 @@
+// Web3-Native Prisma Schema
+// Minimal database - Privy handles user data, X402 handles payments
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// REMOVED: User model
+// Privy is the source of truth for user data
+// We only use privyUserId as foreign key
+// ============================================
+
+enum Platform {
+  LINKEDIN
+  INSTAGRAM
+  TWITTER
+  FACEBOOK
+  TIKTOK
+}
+
+// User social media profiles and preferences
+model UserProfile {
+  id             String   @id @default(uuid())
+  privyUserId    String // Link to Privy user (no FK, Privy is external)
+  platform       Platform
+  username       String?
+  customPrompt   String?  @db.Text
+  tone           String? // professional, casual, funny
+  style          String?
+  targetAudience String?  @db.Text
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([privyUserId, platform])
+  @@index([privyUserId])
+}
+
+// Viral content cache (cost optimization)
+model ViralContent {
+  id              String    @id @default(uuid())
+  platform        Platform
+  contentText     String    @db.Text
+  mediaUrls       Json?
+  engagementScore Int       @default(0)
+  likes           Int       @default(0)
+  shares          Int       @default(0)
+  comments        Int       @default(0)
+  scrapedAt       DateTime  @default(now())
+  categories      String[]
+  isActive        Boolean   @default(true)
+  expiresAt       DateTime? // Cache expiration
+
+  @@index([platform, isActive])
+  @@index([engagementScore])
+  @@index([scrapedAt])
+}
+
+enum ContentStatus {
+  DRAFT
+  APPROVED
+  POSTED
+}
+
+// Generated content history
+model GeneratedContent {
+  id               String        @id @default(uuid())
+  privyUserId      String // Link to Privy user
+  inputText        String        @db.Text
+  selectedPlatform Platform
+  selectedHooks    Json?
+  generatedOptions Json
+  selectedOption   String?       @db.Text
+  status           ContentStatus @default(DRAFT)
+
+  // Payment reference (optional)
+  transactionId String? @unique
+
+  createdAt DateTime @default(now())
+
+  @@index([privyUserId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// Transaction history (audit trail only, NOT for balance)
+// X402 handles all payment logic
+model Transaction {
+  id          String @id @default(uuid())
+  privyUserId String // Link to Privy user
+
+  // Transaction type
+  type String // "content_generation", "image_generation", "viral_scraping"
+
+  // Payment details (from X402)
+  amount   String // e.g., "5.00 USDC" (stored as string for precision)
+  currency String // "USDC", "USDT", "DAI"
+
+  // X402 payment data
+  x402PaymentId String? @unique // X402 payment session ID
+  txHash        String? // Blockchain transaction hash
+  network       String // "eip155:1" (Ethereum), "eip155:137" (Polygon), "eip155:8453" (Base)
+
+  // Status
+  status String // "pending", "completed", "failed"
+
+  // Metadata (service-specific data)
+  metadata Json? // { platform, prompt, etc }
+
+  createdAt   DateTime  @default(now())
+  completedAt DateTime?
+
+  @@index([privyUserId])
+  @@index([x402PaymentId])
+  @@index([status])
+  @@index([createdAt])
+}

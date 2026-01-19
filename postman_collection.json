@@ -1,0 +1,666 @@
+{
+    "info": {
+        "name": "Social Media AI Optimization API",
+        "description": "Complete API collection for testing Social Media AI Optimization endpoints with Privy authentication and X402 payments",
+        "version": "1.0.0",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "token",
+                "value": "{{privy_access_token}}",
+                "type": "string"
+            }
+        ]
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:3000/api",
+            "type": "string"
+        },
+        {
+            "key": "privy_access_token",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "user_id",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "content_id",
+            "value": "",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "1. Authentication",
+            "item": [
+                {
+                    "name": "Login with Privy",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "if (pm.response.code === 200) {",
+                                    "    const response = pm.response.json();",
+                                    "    pm.collectionVariables.set('user_id', response.user.id);",
+                                    "    console.log('User ID saved:', response.user.id);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"accessToken\": \"{{privy_access_token}}\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/auth/privy",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "privy"
+                            ]
+                        },
+                        "description": "Authenticate user with Privy Web3 wallet or email. New users receive 100 free coins."
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "2. Profile Management",
+            "item": [
+                {
+                    "name": "Get All Profiles",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/profile",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "profile"
+                            ]
+                        },
+                        "description": "Get all user profiles with custom prompts and settings."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Profile - Twitter",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"platform\": \"TWITTER\",\n  \"customPrompt\": \"Write in casual tone with emojis. Keep it short and engaging.\",\n  \"tone\": \"casual\",\n  \"style\": \"engaging\",\n  \"targetAudience\": \"Tech enthusiasts aged 25-35\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/profile",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "profile"
+                            ]
+                        },
+                        "description": "Create a new Twitter profile with custom settings."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Profile - LinkedIn",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"platform\": \"LINKEDIN\",\n  \"customPrompt\": \"Write professional content focused on career growth and industry insights.\",\n  \"tone\": \"professional\",\n  \"style\": \"informative\",\n  \"targetAudience\": \"Business professionals and entrepreneurs\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/profile",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "profile"
+                            ]
+                        },
+                        "description": "Create a new LinkedIn profile with professional settings."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Profile",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"platform\": \"TWITTER\",\n  \"customPrompt\": \"Updated: Write viral tweets with hooks and emojis\",\n  \"tone\": \"casual\",\n  \"style\": \"viral\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/profile",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "profile"
+                            ]
+                        },
+                        "description": "Update existing profile settings."
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "3. AI Models",
+            "item": [
+                {
+                    "name": "Get Available Models",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/ai/models",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "ai",
+                                "models"
+                            ]
+                        },
+                        "description": "Get list of available AI models for text and image generation."
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "4. Content Generation",
+            "item": [
+                {
+                    "name": "Generate Content - Basic",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "if (pm.response.code === 200) {",
+                                    "    const response = pm.response.json();",
+                                    "    pm.collectionVariables.set('content_id', response.contentId);",
+                                    "    console.log('Content ID saved:', response.contentId);",
+                                    "    console.log('Coin cost:', response.pricing.coinCost);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"inputText\": \"I just learned about Next.js 15 AI features and they're amazing!\",\n  \"platform\": \"TWITTER\",\n  \"useViralHooks\": false\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/content/generate",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "content",
+                                "generate"
+                            ]
+                        },
+                        "description": "Generate basic social media content without viral hooks."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Generate Content - With Viral Hooks",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "if (pm.response.code === 200) {",
+                                    "    const response = pm.response.json();",
+                                    "    pm.collectionVariables.set('content_id', response.contentId);",
+                                    "    console.log('Content ID saved:', response.contentId);",
+                                    "    console.log('Viral hooks:', response.viralHooks);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"inputText\": \"AI is transforming how we build web applications\",\n  \"platform\": \"TWITTER\",\n  \"useViralHooks\": true,\n  \"hookCategories\": [\"ai\", \"tech\", \"webdev\"]\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/content/generate",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "content",
+                                "generate"
+                            ]
+                        },
+                        "description": "Generate content with viral hooks for better engagement."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Generate Content - Custom Model",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "if (pm.response.code === 200) {",
+                                    "    const response = pm.response.json();",
+                                    "    pm.collectionVariables.set('content_id', response.contentId);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"inputText\": \"Building a SaaS product with AI integration\",\n  \"platform\": \"LINKEDIN\",\n  \"useViralHooks\": true,\n  \"model\": \"anthropic/claude-3.5-sonnet\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/content/generate",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "content",
+                                "generate"
+                            ]
+                        },
+                        "description": "Generate content using a specific AI model (Claude)."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Approve Content",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"contentId\": \"{{content_id}}\",\n  \"selectedOptionIndex\": 0\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/content/approve",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "content",
+                                "approve"
+                            ]
+                        },
+                        "description": "Approve generated content and deduct coins from balance."
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "5. Image Generation",
+            "item": [
+                {
+                    "name": "Generate Image - Fast",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"prompt\": \"A futuristic cityscape with flying cars at sunset, cyberpunk style\",\n  \"model\": \"black-forest-labs/flux-schnell\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/ai/generate-image",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "ai",
+                                "generate-image"
+                            ]
+                        },
+                        "description": "Generate image using fast model (Flux Schnell). Cost: 50 coins."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Generate Image - Quality",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"prompt\": \"Professional headshot of a business person in modern office, natural lighting\",\n  \"model\": \"black-forest-labs/flux-pro\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/ai/generate-image",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "ai",
+                                "generate-image"
+                            ]
+                        },
+                        "description": "Generate high-quality image using Flux Pro model."
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "6. Viral Content",
+            "item": [
+                {
+                    "name": "Scrape Viral Content",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"platform\": \"TWITTER\",\n  \"keywords\": [\"ai\", \"tech\", \"startup\"],\n  \"limit\": 10\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/viral-content/scrape",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "viral-content",
+                                "scrape"
+                            ]
+                        },
+                        "description": "Trigger scraping of viral Twitter content. Rate limited: 10 requests/hour."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Viral Hooks - Twitter AI",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/viral-content/hooks?platform=TWITTER&keywords=ai,tech&limit=5",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "viral-content",
+                                "hooks"
+                            ],
+                            "query": [
+                                {
+                                    "key": "platform",
+                                    "value": "TWITTER"
+                                },
+                                {
+                                    "key": "keywords",
+                                    "value": "ai,tech"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "5"
+                                }
+                            ]
+                        },
+                        "description": "Get viral hooks from database filtered by platform and keywords."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Viral Hooks - LinkedIn Business",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/viral-content/hooks?platform=LINKEDIN&keywords=business,startup&limit=10",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "viral-content",
+                                "hooks"
+                            ],
+                            "query": [
+                                {
+                                    "key": "platform",
+                                    "value": "LINKEDIN"
+                                },
+                                {
+                                    "key": "keywords",
+                                    "value": "business,startup"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "10"
+                                }
+                            ]
+                        },
+                        "description": "Get LinkedIn viral hooks for business content."
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "7. Payment",
+            "item": [
+                {
+                    "name": "Purchase Coins",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"amount\": 100,\n  \"paymentMethod\": \"CRYPTO\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/payment/purchase",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "payment",
+                                "purchase"
+                            ]
+                        },
+                        "description": "Purchase coins via Web3 (X402). Returns payment URL for completion."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Payment Webhook (Internal)",
+                    "request": {
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "x-x402-signature",
+                                "value": "webhook_signature_here"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"paymentId\": \"x402_payment_123\",\n  \"status\": \"completed\",\n  \"txHash\": \"0x1234567890abcdef\",\n  \"amount\": 100,\n  \"metadata\": {}\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/payment/webhook",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "payment",
+                                "webhook"
+                            ]
+                        },
+                        "description": "X402 payment webhook endpoint (internal use only, called by X402 service)."
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "8. Error Examples",
+            "item": [
+                {
+                    "name": "401 - Unauthorized",
+                    "request": {
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/profile",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "profile"
+                            ]
+                        },
+                        "description": "Example of 401 error when no auth token is provided."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "402 - Insufficient Coins",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"inputText\": \"Generate expensive content\",\n  \"platform\": \"LINKEDIN\",\n  \"useViralHooks\": true,\n  \"model\": \"openai/gpt-4-turbo\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/content/generate",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "content",
+                                "generate"
+                            ]
+                        },
+                        "description": "Example of 402 error when user has insufficient coins (using expensive model)."
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ]
+}
