@@ -1,216 +1,550 @@
-# Social Media AI Optimization API
+<div align="center">
 
-API backend untuk platform optimasi konten sosial media menggunakan AI dengan fitur scraping konten viral, custom user prompts, dan pembayaran Web3.
+# 🎯 AKSARA Protocol
 
-## Tech Stack
+### Web3-Native AI Content Intelligence Protocol
 
-- **Framework**: Next.js 16 (App Router)
-- **Database**: PostgreSQL dengan Prisma ORM
-- **Authentication**: Privy (Web3 wallet + email/social)
-- **AI**: OpenRouter / Google AI Studio
-- **Scraping**: Apify (Twitter), PhantomBuster (LinkedIn, Instagram)
-- **Payment**: X402 (Web3)
+*Transforming single ideas into platform-optimized, viral-ready content across social channels*
 
-## Setup
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript)](https://www.typescriptlang.org/)
+[![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748?logo=prisma)](https://www.prisma.io/)
+[![Web3](https://img.shields.io/badge/Web3-Enabled-green?logo=web3.js)](https://web3js.org/)
 
-1. **Install dependencies**
+[Quick Start](#-quick-start) • [Features](#-key-features) • [API Docs](./API_DOCS.md) • [Architecture](#-architecture) • [Contributing](#-contributing)
+
+</div>
+
+---
+
+## 🌟 What is AKSARA Protocol?
+
+**AKSARA Protocol** is a Web3-native AI content intelligence protocol that empowers creators and digital teams to generate content tailored to user profiles and platform-specific characteristics. By combining user intent, platform context, and social signals, AKSARA transforms a single idea into relevant, consistent, and performance-ready content across multiple channels through an API-first approach with Web3-based incentive mechanisms.
+
+### 💡 The Problem
+
+- Content creators struggle to adapt content for different social platforms
+- Manual optimization is time-consuming and inconsistent
+- No unified system for leveraging viral patterns across platforms
+- Traditional content tools lack Web3 integration and incentive alignment
+
+### ✨ The Solution
+
+AKSARA Protocol provides:
+- **🎨 Multi-Platform Intelligence**: One idea → Platform-optimized variants
+- **🔥 Viral Pattern Mining**: Scrape and analyze high-performing content
+- **👤 User Intent Mapping**: Custom prompts and tone preferences per platform
+- **💰 Web3 Incentives**: Token-based access with dynamic pricing
+- **🔌 API-First Architecture**: Easy integration for apps and tools
+
+---
+
+## 🚀 Key Features
+
+### 1️⃣ **Intelligent Content Generation**
+- Transform single ideas into multiple platform-optimized versions
+- Leverage viral hooks and trending patterns
+- Custom tone, style, and audience targeting per platform
+- Support for Twitter, LinkedIn, Instagram, and more
+
+### 2️⃣ **Viral Content Intelligence**
+- Real-time scraping of high-performing content
+- Pattern analysis and hook extraction
+- Category-based viral insights (tech, business, lifestyle, etc.)
+- Continuous learning from social signals
+
+### 3️⃣ **User Profile System**
+- Platform-specific custom prompts
+- Tone and style preferences
+- Target audience configuration
+- Persistent context across generations
+
+### 4️⃣ **Dynamic Pricing Engine**
+- Complexity-based cost calculation
+- Token usage tracking
+- Transparent pricing model
+- Web3 payment integration
+
+### 5️⃣ **Web3-Native Architecture**
+- Privy authentication (wallet + social)
+- Crypto payment support
+- Decentralized identity
+- Token-based access control
+
+---
+
+## 🏗️ Architecture
+
+```mermaid
+graph TD
+    A[User / dApp] -->|API Request| B[Next.js API Routes]
+    B -->|Auth| C[Privy Auth]
+    B -->|Profile| D[PostgreSQL + Prisma]
+    B -->|Viral Data| E[Scraping Services]
+    B -->|Generation| F[AI Models]
+    B -->|Payment| G[Web3 Payment]
+    
+    E -->|Twitter| E1[Apify]
+    E -->|LinkedIn/IG| E2[PhantomBuster]
+    
+    F -->|Models| F1[OpenRouter]
+    F -->|Models| F2[Google AI Studio]
+    
+    G -->|Crypto| G1[X402 Protocol]
+    
+    D -->|Store| H[(Database)]
+    
+    style A fill:#e1f5ff
+    style B fill:#fff4e1
+    style F fill:#e8f5e9
+    style G fill:#f3e5f5
+```
+
+### Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| **Framework** | Next.js 16 (App Router) |
+| **Language** | TypeScript 5.0 |
+| **Database** | PostgreSQL + Prisma ORM |
+| **Authentication** | Privy (Web3 + Social) |
+| **AI Models** | OpenRouter, Google AI Studio |
+| **Scraping** | Apify (Twitter), PhantomBuster (LinkedIn/IG) |
+| **Payments** | X402 Protocol (Web3) |
+| **Styling** | Tailwind CSS |
+
+---
+
+### Prerequisites
+
+- Node.js 18+ and npm/yarn
+- PostgreSQL database
+- API keys (see [Setup Guide](./GET_TOKEN_GUIDE.md))
+
+### Installation
+
 ```bash
+# 1. Clone the repository
+git clone https://github.com/kikik27/aksara-protocol.git
+cd aksara-protocol
+
+# 2. Install dependencies
 npm install
-```
 
-2. **Configure environment variables**
-Copy `.env.example` to `.env` and fill in your API keys:
-```bash
+# 3. Configure environment variables
 cp .env.example .env
-```
+# Edit .env with your API keys
 
-3. **Setup database**
-```bash
-# Generate Prisma client
+# 4. Setup database
 npx prisma generate
-
-# Run migrations
 npx prisma migrate dev --name init
 
-# (Optional) Open Prisma Studio to view database
-npx prisma studio
-```
-
-4. **Run development server**
-```bash
+# 5. Run development server
 npm run dev
 ```
 
-Server akan berjalan di `http://localhost:3000`
+🎉 Server running at `http://localhost:3000`
 
-## API Testing
+### Environment Variables
 
-### 📦 Postman Collection (Recommended)
+Create a `.env` file with:
 
-Import Postman collection untuk testing yang mudah:
+```env
+# Database
+DATABASE_URL="postgresql://user:password@localhost:5432/aksara"
 
-1. **Import files**:
-   - `postman_collection.json` - Complete API collection
-   - `postman_environment.json` - Environment variables
+# Authentication
+PRIVY_APP_ID="your_privy_app_id"
+PRIVY_APP_SECRET="your_privy_app_secret"
 
-2. **Setup**:
-   - Pilih environment "Social Media AI - Local"
-   - Set `privy_access_token` dengan token dari Privy
-   - Run requests!
+# AI Models
+OPENROUTER_API_KEY="your_openrouter_key"
+GOOGLE_AI_API_KEY="your_google_ai_key"
 
-📖 **Detailed Guide**: [POSTMAN_GUIDE.md](./POSTMAN_GUIDE.md)
+# Scraping Services
+APIFY_API_TOKEN="your_apify_token"
+PHANTOMBUSTER_API_KEY="your_phantombuster_key"
 
-### 🔧 cURL Examples
+# Payment
+X402_API_KEY="your_x402_key"
+```
 
-Untuk quick testing tanpa Postman:
+📖 **Detailed Setup**: [GET_TOKEN_GUIDE.md](./GET_TOKEN_GUIDE.md)
+
+---
+
+## 🔌 API Reference
+
+### Quick Testing Options
+
+#### 🎯 Postman (Recommended)
+
+Import the complete collection for instant testing:
+
+1. Import `postman_collection.json` and `postman_environment.json`
+2. Select "Social Media AI - Local" environment
+3. Set your `privy_access_token`
+4. Start testing!
+
+📘 **Guide**: [POSTMAN_GUIDE.md](./POSTMAN_GUIDE.md)
+
+#### 💻 cURL Examples
 
 ```bash
-# Set token
-export PRIVY_TOKEN="your_token_here"
-export BASE_URL="http://localhost:3000/api"
+# Set your token
+export TOKEN="your_privy_token"
+export API="http://localhost:3000/api"
 
-# Login
-curl -X POST "$BASE_URL/auth/privy" \
+# 1. Authenticate
+curl -X POST "$API/auth/privy" \
   -H "Content-Type: application/json" \
-  -d "{\"accessToken\":\"$PRIVY_TOKEN\"}"
+  -d "{\"accessToken\":\"$TOKEN\"}"
 
-# Generate content
-curl -X POST "$BASE_URL/content/generate" \
-  -H "Authorization: Bearer $PRIVY_TOKEN" \
+# 2. Create a profile
+curl -X POST "$API/profile" \
+  -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "inputText": "AI is amazing",
     "platform": "TWITTER",
-    "useViralHooks": true
+    "customPrompt": "I create tech content for developers",
+    "tone": "professional yet friendly",
+    "targetAudience": "software engineers"
+  }'
+
+# 3. Generate content
+curl -X POST "$API/content/generate" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "inputText": "AI is revolutionizing software development",
+    "platform": "TWITTER",
+    "useViralHooks": true,
+    "hookCategories": ["tech", "ai"]
   }'
 ```
 
-📖 **More Examples**: [CURL_EXAMPLES.md](./CURL_EXAMPLES.md)
+📘 **More Examples**: [CURL_EXAMPLES.md](./CURL_EXAMPLES.md)  
+📚 **Full API Docs**: [API_DOCS.md](./API_DOCS.md)
 
-### 📚 Full API Documentation
+### Core Endpoints
 
-Complete API reference: [API_DOCS.md](./API_DOCS.md)
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/auth/privy` | POST | Authenticate with Privy token |
+| `/api/profile` | GET, POST, PUT | Manage user profiles per platform |
+| `/api/viral-content/scrape` | POST | Trigger viral content scraping |
+| `/api/viral-content/hooks` | GET | Retrieve viral hooks |
+| `/api/content/generate` | POST | Generate content options |
+| `/api/content/approve` | POST | Approve content & deduct coins |
+| `/api/payment/purchase` | POST | Purchase coins via Web3 |
+| `/api/ai/models` | GET | List available AI models |
+| `/api/ai/generate-image` | POST | Generate images with AI |
 
-## API Endpoints
+---
 
-### Authentication
+## 🎯 User Flow
 
-**POST** `/api/auth/privy`
-- Verify Privy token dan create/update user
-- Body: `{ "accessToken": "privy_token" }`
-- Returns: User data dengan coin balance
-
-### Profile Management
-
-**GET** `/api/profile`
-- Get user profiles untuk semua platforms
-- Headers: `Authorization: Bearer <privy_token>`
-
-**POST** `/api/profile`
-- Create profile untuk platform tertentu
-- Body: `{ "platform": "TWITTER", "customPrompt": "...", "tone": "...", "style": "...", "targetAudience": "..." }`
-
-**PUT** `/api/profile`
-- Update existing profile
-- Body: `{ "platform": "TWITTER", "customPrompt": "..." }`
-
-### Viral Content
-
-**POST** `/api/viral-content/scrape`
-- Trigger scraping viral content
-- Body: `{ "platform": "TWITTER", "keywords": ["ai", "tech"], "limit": 10 }`
-
-**GET** `/api/viral-content/hooks?platform=TWITTER&keywords=ai,tech&limit=5`
-- Get viral hooks dari database
-
-### AI Models
-
-**GET** `/api/ai/models` - Get available models
-
-**POST** `/api/ai/generate-image` - Generate image
-
-### Content Generation
-
-**POST** `/api/content/generate`
-- Generate content options dengan AI
-- Body: `{ "inputText": "...", "platform": "TWITTER", "useViralHooks": true, "hookCategories": ["tech"] }`
-- Returns: Multiple content options + pricing info
-
-**POST** `/api/content/approve`
-- Approve content dan deduct coins
-- Body: `{ "contentId": "uuid", "selectedOptionIndex": 0 }`
-
-### Payment
-
-**POST** `/api/payment/purchase`
-- Purchase coins via Web3
-- Body: `{ "amount": 100, "paymentMethod": "CRYPTO" }`
-
-**POST** `/api/payment/webhook`
-- X402 payment webhook (internal)
-
-## Flow Diagram
-
-```
-1. User Login (Privy Web3 Auth)
-   ↓
-2. Create/Update Profile dengan Custom Prompts
-   ↓
-3. (Optional) Scrape Viral Content
-   ↓
-4. Generate Content
-   - Input content idea
-   - System fetch viral hooks
-   - Combine dengan custom prompt
-   - Calculate dynamic pricing
-   - Generate options via AI
-   ↓
-5. User Review Options
-   ↓
-6. Approve & Deduct Coins
-   ↓
-7. (Optional) Purchase More Coins via Web3
+```mermaid
+sequenceDiagram
+    actor User
+    participant Auth as Privy Auth
+    participant API as AKSARA API
+    participant DB as Database
+    participant AI as AI Models
+    participant Scraper as Viral Scraper
+    
+    User->>Auth: Connect Wallet/Social
+    Auth->>API: Verify Token
+    API->>DB: Create/Update User (100 free coins)
+    
+    User->>API: Create Profile (custom prompts)
+    API->>DB: Store Profile
+    
+    User->>API: Request Content Generation
+    API->>Scraper: Fetch Viral Hooks
+    API->>DB: Get User Profile
+    API->>AI: Generate Content (user context + viral hooks)
+    AI->>API: Return Options + Pricing
+    API->>User: Show Options
+    
+    User->>API: Approve Content
+    API->>DB: Deduct Coins
+    API->>User: Deliver Final Content
+    
+    User->>API: Purchase More Coins
+    API->>User: Web3 Payment Flow
 ```
 
-## Dynamic Pricing
+---
 
-Coin cost dihitung berdasarkan:
+## 💰 Dynamic Pricing Model
+
+AKSARA uses intelligent, transparent pricing based on complexity:
+
+### Formula
+
+```
+Total Cost = Base + (Complexity × Score) + (Context × Tokens/1000)
+```
+
+### Components
+
 - **Base Cost**: 10 coins
-- **Complexity Score** (1-10): +5 coins per point
-  - Viral hooks usage
-  - Custom prompts
-  - Platform complexity
-- **Context Length**: +2 coins per 1000 tokens
+- **Complexity Score** (1-10):
+  - ✅ Using viral hooks: +2 points
+  - ✅ Custom prompts: +3 points
+  - ✅ Platform complexity: +1-3 points
+  - ✅ Advanced features: +2 points
+- **Complexity Multiplier**: 5 coins per point
+- **Context Multiplier**: 2 coins per 1K tokens
 
-Formula: `baseCost + (complexityMultiplier × complexityScore) + (contextMultiplier × tokenCount / 1000)`
+### Examples
 
-## Database Schema
+| Scenario | Base | Complexity | Context | **Total** |
+|----------|------|------------|---------|-----------|
+| Simple tweet | 10 | 5 (1×5) | 2 (1K tokens) | **17 coins** |
+| Viral LinkedIn post | 10 | 20 (4×5) | 6 (3K tokens) | **36 coins** |
+| Custom multi-platform | 10 | 35 (7×5) | 10 (5K tokens) | **55 coins** |
 
-- **User**: Wallet address, email, coin balance
-- **UserProfile**: Custom prompts per platform
-- **ViralContent**: Scraped viral posts
-- **GeneratedContent**: Content history dengan pricing
-- **Transaction**: Payment history
+---
 
-## Development
+## 🗄️ Database Schema
+
+```prisma
+model User {
+  id            String    @id @default(cuid())
+  walletAddress String?   @unique
+  email         String?   @unique
+  coinBalance   Int       @default(100)
+  profiles      UserProfile[]
+  content       GeneratedContent[]
+  transactions  Transaction[]
+}
+
+model UserProfile {
+  id             String   @id @default(cuid())
+  userId         String
+  platform       Platform
+  customPrompt   String?
+  tone           String?
+  style          String?
+  targetAudience String?
+  user           User     @relation(fields: [userId], references: [id])
+}
+
+model ViralContent {
+  id          String   @id @default(cuid())
+  platform    Platform
+  content     String
+  metrics     Json
+  hooks       String[]
+  categories  String[]
+  scrapedAt   DateTime @default(now())
+}
+
+model GeneratedContent {
+  id              String   @id @default(cuid())
+  userId          String
+  platform        Platform
+  originalInput   String
+  generatedOptions Json
+  selectedOption  Int?
+  coinCost        Int
+  pricingDetails  Json
+  approved        Boolean  @default(false())
+  user            User     @relation(fields: [userId], references: [id])
+}
+
+model Transaction {
+  id              String   @id @default(cuid())
+  userId          String
+  type            TransactionType
+  amount          Int
+  coinChange      Int
+  paymentMethod   String?
+  status          String
+  user            User     @relation(fields: [userId], references: [id])
+}
+```
+
+---
+
+## 🛠️ Development
+
+### Commands
 
 ```bash
-# Run dev server
+# Development server with hot reload
 npm run dev
 
-# Generate Prisma client after schema changes
-npx prisma generate
+# Build for production
+npm run build
 
-# Create new migration
-npx prisma migrate dev --name migration_name
+# Start production server
+npm start
 
-# View database
-npx prisma studio
+# Lint code
+npm run lint
+
+# Format code
+npm run format
+
+# Database commands
+npx prisma studio              # Visual database browser
+npx prisma generate            # Regenerate Prisma client
+npx prisma migrate dev         # Create new migration
+npx prisma migrate deploy      # Apply migrations (production)
+npx prisma db push             # Sync schema without migration
 ```
 
-## Notes
+### Project Structure
 
-- New users mendapat 100 free coins
-- Privy package deprecated, consider migrating to `@privy-io/node`
-- X402 dan PhantomBuster integration perlu konfigurasi agent IDs
-- Apify Twitter scraper memerlukan valid API token
+```
+aksara-protocol/
+├── app/                    # Next.js app router
+│   ├── api/               # API routes
+│   │   ├── auth/         # Authentication
+│   │   ├── content/      # Content generation
+│   │   ├── profile/      # User profiles
+│   │   ├── viral-content/ # Viral scraping
+│   │   └── payment/      # Web3 payments
+│   ├── globals.css       # Global styles
+│   ├── layout.tsx        # Root layout
+│   └── providers.tsx     # Context providers
+├── components/            # React components
+│   ├── auth/            # Auth UI components
+│   └── ui/              # Reusable UI components
+├── lib/                  # Shared utilities
+│   ├── services/        # External service integrations
+│   ├── auth.ts          # Auth helpers
+│   ├── db.ts            # Database client
+│   └── validators.ts    # Input validation
+├── prisma/              # Database
+│   ├── schema.prisma    # Database schema
+│   └── migrations/      # Migration history
+├── store/               # State management
+└── hooks/               # Custom React hooks
+```
+
+---
+
+## 🤝 Contributing
+
+We welcome contributions! Here's how to get started:
+
+### Development Process
+
+1. **Fork the repository**
+2. **Create a feature branch**
+   ```bash
+   git checkout -b feature/amazing-feature
+   ```
+3. **Make your changes**
+   - Follow TypeScript best practices
+   - Add tests if applicable
+   - Update documentation
+4. **Commit with conventional commits**
+   ```bash
+   git commit -m "feat: add viral pattern analysis"
+   git commit -m "fix: resolve pricing calculation bug"
+   ```
+5. **Push and create PR**
+   ```bash
+   git push origin feature/amazing-feature
+   ```
+
+### Contribution Ideas
+
+- 🌐 Add support for new platforms (TikTok, Facebook, etc.)
+- 🤖 Integrate additional AI models
+- 📊 Improve viral pattern analysis algorithms
+- 🎨 Build frontend dashboard
+- 📱 Create mobile SDK
+- 🔧 Optimize performance and caching
+- 📝 Improve documentation and examples
+
+### Code Standards
+
+- Use TypeScript strict mode
+- Follow existing code style
+- Write meaningful commit messages
+- Add JSDoc comments for functions
+- Keep PRs focused and atomic
+
+---
+
+## 🎓 Learning Resources
+
+- **[API Documentation](./API_DOCS.md)**: Complete API reference
+- **[Quick Start Guide](./QUICK_START.md)**: Get up and running fast
+- **[Postman Guide](./POSTMAN_GUIDE.md)**: API testing walkthrough
+- **[Token Setup Guide](./GET_TOKEN_GUIDE.md)**: Configure API keys
+- **[Testing Summary](./TESTING_SUMMARY.md)**: Test results and coverage
+
+---
+
+## 🚦 Roadmap
+
+### Phase 1: Core Protocol ✅
+- [x] Multi-platform content generation
+- [x] Viral content scraping
+- [x] User profile system
+- [x] Dynamic pricing engine
+- [x] Web3 authentication
+
+### Phase 2: Intelligence Layer 🚧
+- [ ] Advanced viral pattern ML models
+- [ ] Real-time trend analysis
+- [ ] A/B testing framework
+- [ ] Performance analytics
+- [ ] Content scheduling
+
+### Phase 3: Ecosystem 🔮
+- [ ] Developer SDK (JS/Python/Go)
+- [ ] Frontend dashboard
+- [ ] Mobile applications
+- [ ] Browser extensions
+- [ ] Zapier/Make integrations
+
+### Phase 4: Decentralization 🌐
+- [ ] DAO governance
+- [ ] Token economics
+- [ ] Decentralized storage
+- [ ] Federated scraping network
+- [ ] On-chain analytics
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## 🙏 Acknowledgments
+
+- Built with [Next.js](https://nextjs.org/)
+- Powered by [Privy](https://privy.io/) for Web3 auth
+- AI models via [OpenRouter](https://openrouter.ai/)
+- Scraping by [Apify](https://apify.com/) & [PhantomBuster](https://phantombuster.com/)
+
+---
+
+## 📞 Support & Community
+
+- 🐛 **Issues**: [GitHub Issues](https://github.com/kikik27/aksara-protocol/issues)
+- 💬 **Discussions**: [GitHub Discussions](https://github.com/kikik27/aksara-protocol/discussions)
+- 📧 **Email**: support@aksara-protocol.io
+- 🐦 **Twitter**: [@AksaraProtocol](https://twitter.com/AksaraProtocol)
+
+---
+
+<div align="center">
+
+**Built with ❤️ for the Web3 creator economy**
+
+⭐ Star us on GitHub — it helps!
+
+[Documentation](./API_DOCS.md) • [Quick Start](#-quick-start) • [Contributing](#-contributing) • [Roadmap](#-roadmap)
+
+</div>
